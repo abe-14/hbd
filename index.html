@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday!! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Boogaloo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="bg-bubbles"></div>
+
+<div id="gate">
+    <div class="gate-card glass">
+        <span class="gate-emoji">📩</span>
+        <p class="gate-title">hey, is that you My Engineer?</p>
+        <img src="images/eng.jpg" alt="Engineer Image" class="gate-image">
+        <p class="gate-sub">Enter your birthday to unlock it ♥︎</p>
+
+        <label class="date-picker-label">your birthday</label>
+        <div class="date-selects">
+            <div class="select-wrap">
+                <select id="sel-month">
+                    <option value="" disabled selected>Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+            <div class="select-wrap">
+                <select id="sel-day">
+                    <option value="" disabled selected>Day</option>
+                </select>
+            </div>
+            <div class="select-wrap">
+                <select id="sel-year">
+                    <option value="" disabled selected>Year</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="gate-error"></p>
+        <button class="main-btn" onclick="checkDate()">Open it! 💙</button>
+    </div>
+</div>
+
+<!-- Main card -->
+<div id="main-card" class="glass">
+    <div class="deco-strip">💙 ✨ 🎂 ✨ 💙</div>
+    <span class="tag">Happy Birthday, JJ!</span>
+    <h1>Happy Birthday!</h1>
+    <p class="sub">to my favorite person 💙</p>
+    <div class="cake-wrap">
+        <img src="images/cake.jpg" alt="Birthday Image">
+    </div>
+    <p class="body-text">I'm so lucky to have you. Wishing you the happiest birthday ever, you deserve all the good things, always. 💙</p>
+    <div class="btn-row">
+        <button class="card-btn s" onclick="showOverlay('confirm-overlay')">Next ➜</button>
+    </div>
+    <div class="bot-deco">💙 🎂 💙</div>
+</div>
+
+<!-- Gift overlay -->
+<div class="overlay" id="gift-overlay" onclick="bgClose(event,'gift-overlay')">
+    <div class="obox">
+        <span class="oicon">💌</span>
+        <p class="otitle">Enjoy Your day!</p>
+        <div class="gift-body">
+            <p>Happy Birthday, My Engineer! I know super busy ka lagi with work, and minsan pagod ka na, while ako naman busy sa school, but I just want you to know na I really admire you for everything you do.</p>
+            <p>Ang sipag mo kaya and you always try your best kahit nakakapagod na, and honestly, I'm really proud of you.</p>
+            <p>Kahit magkaiba yung routine natin and hindi lagi nagtutugma yung time natin, I still appreciate you so much. I'm always here, quietly supporting you and rooting for you sa lahat ng ginagawa mo. I may not always say it, but you matter to me more than you think.</p>
+            <p>I hope today you get to rest kahit konti and ma-enjoy mo yung day mo, even just simple moments. You deserve all the good things, more blessings, more wins, and less stress this year. Thank you for being you, and I'm really glad I have you in my life. 😘😘</p>
+        </div>
+        <button class="close-link" onclick="hideOverlay('gift-overlay')">close 💙</button>
+    </div>
+</div>
+
+<!-- Confirm overlay -->
+<div class="overlay" id="confirm-overlay">
+    <div class="obox">
+        <span class="oicon">💙</span>
+        <p class="otitle">Do you want to open?</p>
+        <p class="otext">There's a little message from me waiting for you inside...✨</p>
+        <div class="yn-row">
+            <button class="yn yes" onclick="confirmYes()">Yes!! </button>
+            <button class="yn no"  onclick="confirmNo()">No... </button>
+        </div>
+        <button class="close-link" onclick="hideOverlay('confirm-overlay')">maybe later</button>
+    </div>
+</div>
+
+<!-- Sad overlay -->
+<div class="overlay" id="sad-overlay" onclick="bgClose(event,'sad-overlay')">
+    <div class="obox">
+        <span class="oicon" style="animation:wiggle 1.5s ease-in-out infinite;display:block;">😢</span>
+        <p class="otitle" style="color:#a78bfa;">Aww, why??</p>
+        <p class="otext">Try to open pls!</p>
+        <button class="close-link" onclick="hideOverlay('sad-overlay')">close</button>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
